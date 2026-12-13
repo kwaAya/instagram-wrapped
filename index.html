@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your 2026 on Instagram</title>
+<meta name="claude:search" content="A swipeable, story-style Instagram Wrapped for 2026, like Spotify Wrapped. Twenty-eight full-screen slides with detailed stats and a roast on every slide: likes, late-night scrolling, scroll sessions, reposts, Dale, notes, stories, saved songs, creators and a persona. Dark with grain, animated stickers and Instagram-gradient colours, with PNG and screen-record export.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0f;--mute:rgba(255,255,255,.72);--pk:#dd2a7b;--or:#f58529;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+body{display:flex;justify-content:center}
+#app{position:relative;height:100%;width:min(100vw,calc(100dvh*9/16));overflow:hidden;background:var(--ink);user-select:none;-webkit-tap-highlight-color:transparent;container-type:inline-size}
+#app::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#bars{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:3px;z-index:30}
+#bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:#fff}
+#bars i.done b{width:100%}
+#bars i.cur b{animation:fill 7s linear forwards}
+@keyframes fill{to{width:100%}}
+.s{position:absolute;inset:0;padding:64px 26px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s,transform .35s;transform:translateX(24px);background:radial-gradient(circle at 20% 15%,var(--a) 0,transparent 60%),radial-gradient(circle at 85% 90%,var(--b) 0,transparent 55%),var(--ink)}
+.s::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.6px);background-size:14px 14px;-webkit-mask-image:linear-gradient(135deg,#000,transparent 55%);mask-image:linear-gradient(135deg,#000,transparent 55%);pointer-events:none}
+.s>*{position:relative}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s.out{transform:translateX(-24px)}
+.big{font-family:Anton,Impact,sans-serif;font-size:min(150px,23cqw);line-height:.95;white-space:nowrap}
+.big .u{font-family:Inter,sans-serif;font-weight:800;font-size:.3em;margin-left:.25em}
+.huge{font-family:Anton,Impact,sans-serif;font-size:min(88px,15cqw);line-height:.98}
+.lbl{font-size:16px;font-weight:600;color:var(--mute)}
+.cap{font-size:17px;font-weight:600;line-height:1.35}
+.roast{align-self:flex-start;background:#fff;color:#111;font-weight:800;font-size:16px;line-height:1.3;padding:11px 15px;border-radius:16px;transform:rotate(-2deg);margin-top:6px}
+.roast::before{content:"🔥 "}
+.split{display:flex;height:14px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.15)}
+.split b{width:0;transition:width 1.2s .3s cubic-bezier(.2,.8,.2,1)}
+.on .split b{width:var(--w)}
+.cols{display:flex;align-items:flex-end;gap:5px;height:150px}
+.cols div{flex:1;border-radius:5px 5px 0 0;background:rgba(255,255,255,.3);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.on .cols div{height:var(--h);transition-delay:calc(var(--i)*60ms)}
+.cols .pk{background:#fff}
+.mo{display:flex;gap:5px;font-size:11px;font-weight:600;color:var(--mute)}.mo span{flex:1;text-align:center}
+.row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:end;font-weight:800;font-size:17px}
+.row em{font-style:normal;font-family:Anton,sans-serif;font-size:21px}
+.row i{grid-column:1/3;height:7px;border-radius:5px;background:#fff;width:0;transition:width 1s .3s cubic-bezier(.2,.8,.2,1)}
+.on .row i{width:var(--w)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 11px;border-radius:99px;font-weight:600;font-size:13px}
+.q{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:11px 14px;font-weight:800;font-size:16px;line-height:1.3}
+.q small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:2px}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+.card b{font-family:Anton,sans-serif;font-size:30px;display:block;font-weight:400;line-height:1}
+.card small{font-size:12px;font-weight:600;color:var(--mute)}
+.card .w{grid-column:1/3}
+button{align-self:flex-start;font:800 15px Inter,sans-serif;border:0;border-radius:99px;padding:11px 18px;background:#fff;color:#111;cursor:pointer;z-index:40}
+button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#bars i.cur b{width:100%}}
+body{align-items:center}#app{height:min(100dvh,calc(100vw*16/9));width:min(100vw,calc(100dvh*9/16))}
+.s{isolation:isolate;justify-content:flex-start;padding:96px 26px 56px;gap:14px;box-shadow:inset 0 0 130px rgba(0,0,0,.5)}
+.s::after{content:'';position:absolute;z-index:-1;width:95cqw;height:95cqw;border-radius:50%;left:-25cqw;bottom:-20cqw;background:radial-gradient(circle,var(--b) 0,transparent 66%);filter:blur(28px);opacity:.8;pointer-events:none}
+.s.on::after{animation:drift 9s ease-in-out infinite alternate}
+.s>.em{position:absolute;right:-6cqw;top:26%;font-size:64cqw;line-height:1;opacity:.2;transform:rotate(12deg);pointer-events:none;z-index:0}
+.s>p.lbl:first-of-type{align-self:flex-start;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:16px;margin-bottom:auto}
+.big{text-shadow:0 6px 0 rgba(0,0,0,.28),0 0 48px rgba(255,255,255,.28)}
+.huge{font-size:min(96px,17cqw);text-shadow:0 5px 0 rgba(0,0,0,.28)}
+.cap{font-size:18px}
+.roast{margin-top:auto;font-size:18px;border-radius:18px;box-shadow:6px 6px 0 var(--b)}
+.chips span{background:rgba(0,0,0,.34);font-size:14px;font-weight:800;padding:7px 13px}
+.chips span:nth-child(odd){transform:rotate(-1.5deg)}.chips span:nth-child(even){transform:rotate(1.5deg)}
+.row i{background:linear-gradient(90deg,#fff,var(--or))}
+#bars i.cur b{animation-duration:var(--hold,7s)}
+.s:has(.card){justify-content:center}
+.on>*{animation:rise .7s cubic-bezier(.2,.9,.2,1) both}
+.on>:nth-child(3){animation-delay:.1s}.on>:nth-child(4){animation-delay:.2s}.on>:nth-child(5){animation-delay:.3s}.on>:nth-child(6){animation-delay:.4s}
+.on>.big{animation:pop .9s .1s cubic-bezier(.2,1.4,.3,1) both}
+.on>.roast{animation:slap .55s 1s cubic-bezier(.2,1.5,.3,1) both}
+.on>.em{animation:bob 6s ease-in-out infinite alternate}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes slap{from{opacity:0;transform:scale(2.2) rotate(10deg)}to{opacity:1;transform:rotate(-2deg)}}
+@keyframes bob{from{transform:rotate(12deg) translateY(0)}to{transform:rotate(17deg) translateY(-16px)}}
+@keyframes drift{to{transform:translate(8cqw,-6cqw) scale(1.15)}}
+.hud{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:30;font-weight:800;font-size:13px}
+.hud .hh b{font-weight:600;color:var(--mute)}
+.ctw{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.mb{padding:2px 10px;font-size:20px;line-height:1.2;background:rgba(255,255,255,.18);color:#fff}
+.menu{position:absolute;top:calc(58px + env(safe-area-inset-top,0px));right:14px;z-index:40;display:flex;flex-direction:column;gap:4px;background:#15151c;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px}
+.menu button{background:transparent;color:#fff;text-align:left;font-weight:600;align-self:stretch}
+[hidden]{display:none!important}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:#111;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px;z-index:50;white-space:nowrap}
+.cd{position:absolute;inset:0;z-index:45;background:rgba(10,10,15,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 40cqw Anton,sans-serif;color:#fff}
+.cd small{font:600 15px Inter,sans-serif;color:var(--mute)}
+.rec .hud,.rec #bars{visibility:hidden}
+.exporting #bars,.exporting .hud,.exporting .menu,.exporting .toast,.exporting #app::after,.exporting .s::before{display:none!important}
+.exporting *{animation:none!important;transition:none!important}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<div id="app" tabindex="0" aria-label="Instagram Wrapped 2026, tap or use arrow keys to move between slides"><div id="bars"></div></div>
+<script>
+(function(){
+var P="#8134af",K="#dd2a7b",O="#f58529",B="#515bd4";
+function rows(a){var m=a[0][1];return a.map(function(r){return '<div class="row"><span>'+r[0]+'</span><em>'+r[1]+'</em><i style="--w:'+Math.round(r[1]/m*100)+'%"></i></div>'}).join('')}
+function chips(a){return '<div class="chips">'+a.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div>'}
+var MO=[2974,2719,2496,2517,3185,3291,2501,3572,4180,6049,4243,1735];
+var D=[
+{a:P,b:K,k:"ayabukwaaaa",h:"Your 2026 on Instagram",c:"Built from 39,462 likes, 5,332 reposts and exactly zero chill.",r:"You opened this hoping to be understood. You’ll be exposed."},
+{a:K,b:O,k:"This year you liked",n:39462,c:"That’s 114 likes a day, every day, from 18,771 different creators.",x:'<div class="split"><b style="--w:68%;background:#fff"></b><b style="--w:32%;background:rgba(255,255,255,.4)"></b></div><p class="lbl">26,921 reels and 12,541 photo posts</p>',r:"Your thumb has a gym membership and it never skips leg day."},
+{a:P,b:K,k:"If each like took just 20 seconds",n:219,u:"hours",c:"That’s about 9 full days of your one precious life, spent liking things.",r:"You could have learned a new language. Instead you learned what a Pord is."},
+{a:B,b:O,k:"Your first like of 2026",h:"12:52am",c:"Jan 1. The confetti was still on the floor and you were already online. Your first repost came at 3:04am.",r:"New year, same you. The resolutions never stood a chance."},
+{a:B,b:P,k:"After midnight",n:7715,u:"likes",c:"Between 12am and 5am. 2,348 of them landed between 3 and 5.",x:chips(["Peak hour: 2pm","Runner-up: 11pm","Last after-hours like: Dec 11, 6:27am"]),r:"Sleep is a rumour you heard once."},
+{a:O,b:P,k:"Your biggest month",h:"October",c:"6,049 likes and 824 reposts. Nobody knows what happened and nobody’s asking.",x:'<div class="cols" id="cols"></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>',r:"December is 12 days old and already at 1,735. You’re not slowing down, you’re warming up."},
+{a:K,b:B,k:"Your longest streak",n:257,u:"days",c:"Liking something every day from Mar 30 to Dec 11. Active on 343 days this year.",x:chips(["Biggest day: Oct 11, 376 likes","Aug 2, 2pm: 95 likes in one hour","Weekdays and weekends: basically identical"]),r:"95 likes in an hour is one every 38 seconds. That’s not scrolling, that’s a shift."},
+{a:K,b:O,k:"Your only days off",h:"Mar 28 and 29",c:"The only two days all year you didn’t like a single thing. Then you came back and went 257 days straight.",r:"Every villain has an origin story. Yours was one weekend outside."},
+{a:B,b:P,k:"Scroll sessions",n:4869,c:"this year. Your longest ran 2 hours and 53 minutes with 225 likes, starting at 7:25pm on Oct 9.",x:chips(["A session = no break over 10 minutes","Average: 8 likes per session","Record: 9 likes in one minute"]),r:"A full Netflix episode would have been shorter and had a plot."},
+{a:B,b:K,k:"Creators you couldn’t quit",x:rows([["pubity",838],["memezar",737],["girls",483],["adhd_memetherapy",310],["tenmillionmeme",286]]),r:"pubity and memezar got 1,575 of your likes. You’re basically their investor."},
+{a:O,b:P,k:"Your fandoms",x:rows([["Marvel likes",1786],["Claude likes",775],["Drake likes",174]])+chips(["Avengers: Doomsday reposts ×189","Claude reposts ×271"]),r:"Marvel owes you a premiere ticket and a lanyard. Claude shows up 775 times and even the AI is flattered."},
+{a:P,b:B,k:"Languages you can’t read",x:rows([["Chinese",394],["Japanese",318],["Cyrillic",144],["Korean",62],["Arabic",46]])+chips(["Liked videos by caption script","You reposted a Chinese electrician’s wiring video with “great watch⭐️”"]),r:"You can’t read half of what you liked and you liked it anyway. Respect."},
+{a:K,b:O,k:"Emojis in the captions you liked",x:rows([["😭",3749],["😂",3252],["❤️",2513],["🤣",1292],["✨",1289],["🔥",1177]]),r:"Even the content you like is crying. It’s not a phase, it’s infrastructure."},
+{a:B,b:K,k:"Comments you liked",n:14541,c:"from 14,007 different people. You’re an equal-opportunity hype man.",x:chips(["unemployed.mike ×19","sza ×15","bontle.modiselle ×14","pubity ×13","mrbeast ×9","Also: 76 story polls voted in"]),r:"unemployed.mike has more fans than a job. SZA, Aya says hi."},
+{a:P,b:O,k:"You reposted",n:5332,c:"4,250 reels and 1,082 posts, from 3,833 different creators. One repost for every 7 likes.",x:chips(["About 16 on every active day","Peak time: 11pm to midnight","Biggest day: Nov 12, 60 reposts","Mar 4, 12am: 18 in one hour"]),r:"Your story is the lost-and-found of the entire internet."},
+{a:O,b:B,k:"Most reposted creators",x:rows([["themarketinginterns",52],["marvelstudios",30],["veke.eu",27],["alexcandothat",24],["womenforchangesa",21]])+chips(["Avengers: Doomsday ×189","Claude ×271"]),r:"52 reposts of The Marketing Interns. They owe you a salary."},
+{a:K,b:P,k:"Notes you wrote",n:808,c:"Out of 5,332 reposts. 61% of those notes have a 😭 in them, 1,520 in total.",x:chips(["356 notes with 😭😭 or more","Longest cry streak: 20","64 with swearing","55 in ALL CAPS","“real” ×30"]),r:"You repost first and explain never. When you do explain, it’s crying."},
+{a:B,b:O,k:"Your greatest hits",x:'<div class="q">“had to trick claude saying im making a memo 😭😭”</div><div class="q">“those node frickin modules😭😭😭✋🏽”</div><div class="q">“rotate it 😭☝🏼”</div><div class="q">“he’s inflating”</div>',r:"Your notes read like commit messages written at 3am."},
+{a:P,b:B,k:"Your longest note",x:'<div class="q">“last last fix” “this better work” “i fucked up” “last commit for the night”😭😭😭😭<small>on a Go developer’s repost</small></div><div class="q">Most 😭 in a single note: twenty.<small>no words, just vibes</small></div>',r:"You didn’t comment. You filed a bug report on your own soul."},
+{a:K,b:P,k:"Dale",h:"Ball knowledge",c:"If you know Dale, you know. If you don’t, you’re not in the group chat. Four reposts, four notes, Nov 17 to Nov 20.",x:'<div class="q">“WTF DALE😡😡”</div><div class="q">“DALEEEE WTFF MANNN🤬🤬🤬”</div><div class="q">“FUCK YOU DALE🤬🤬‼️”</div><div class="q">“any way to KILL DALEEE⁉️”</div>',r:"The mutuals know. The mutuals will never forget. Dale has no idea he’s a villain."},
+{a:O,b:K,k:"Your dictionary",c:"Across every note and comment you wrote this year:",x:chips(["real ×42","fr ×24","man ×24","ts ×23","wow ×22","yoh ×13","wth ×10","bro ×8","eish ×3"]),r:"You speak fluent Aya. Punctuation: 😭."},
+{a:P,b:K,k:"Story comments",n:354,c:"of your 405 story comments were on your own stories, and 😭 shows up 395 times in them.",x:'<div class="q">“also the fact that my game is running on a single file with over 5k lines??😭😭🕊️”<small>you, to yourself, publicly</small></div>'+chips(["You also hearted 2,213 stories","Top story target besides you: @lokonwaba_lily.k, 11 comments"]),r:"The hype is coming from inside the house, and so is the dev diary."},
+{a:B,b:K,k:"Things you saved",n:40,c:"All year. You shared 5,332.",x:chips(["7 saved in June","12 in October","11 in November"]),r:"You save like a squirrel with trust issues and share like a town crier."},
+{a:O,b:P,k:"Songs you saved",n:259,c:"Most-saved artist: Ethan Blake KDO (5), then Ravyn Lenae (4).",x:chips(["“POTATO (BASS EXTREME)”","“ACID KILLS”","“Rizz 'Em With The 'Tism”","“Death of Me” by Bedtime Baby Lullabies"]),r:"Your library has no supervision. A lullaby called Death of Me sits between potato bass and acid."},
+{a:K,b:B,k:"Stories you posted",n:1586,c:"on 313 of 345 days. 1,045 were videos. September was your biggest month with 217.",x:chips(["Busiest day: Jan 1, 21 stories","Peak hours: 7pm, 6pm, midnight","Quietest month: August, 82"]),r:"On the 32 days you didn’t post, people filed missing-person reports."},
+{a:P,b:O,k:"Instants",n:350,c:"posted. You reacted to 273 more, and 234 of those were ❤️. 32 were 😭.",x:chips(["Most-reacted-to: @le0rouge, 63 times"]),r:"63 reactions to one person’s Instants isn’t support, it’s a subscription."},
+{a:K,b:P,k:"Your 2026 character",h:"The Crying Town Crier",c:"A loud, chronically online broadcaster sending 5,000 dispatches a year, fuelled by memes, Marvel hype, tech anxiety and a game stuck in one 5,000-line file. Her only commentary is sobbing, and it somehow always lands.",x:chips(["loud","online","sobbing","ships at 3am"]),r:"A podcast host with no podcast, a Dale grudge and a very full story."},
+{a:O,b:K,card:1}
+];
+var app=document.getElementById('app'),bars=document.getElementById('bars'),S=[];
+D.forEach(function(d){
+ var s=document.createElement('section');s.className='s';s.style.setProperty('--a',d.a);s.style.setProperty('--b',d.b);
+ if(d.card){s.innerHTML='<div class="card"><div class="w"><small>ayabukwaaaa’s 2026</small><b style="font-size:40px">The Crying Town Crier</b></div><div><b>39,462</b><small>likes</small></div><div><b>5,332</b><small>reposts</small></div><div><b>257</b><small>day streak</small></div><div><b>7,715</b><small>likes after midnight</small></div><div><b>pubity</b><small>top creator</small></div><div><b>61%</b><small>notes with 😭</small></div><div><b>219h</b><small>liking, at 20s each</small></div><div><b>Dale</b><small>ball knowledge</small></div></div><p class="cap">Screenshot this one and post it.</p><button id="replay">Watch again</button>'}
+ else s.innerHTML=(d.k?'<p class="lbl">'+d.k+'</p>':'')+(d.n!=null?'<div class="big"><span data-n="'+d.n+'">0</span>'+(d.u?'<span class="u">'+d.u+'</span>':'')+'</div>':'')+(d.h?'<div class="huge">'+d.h+'</div>':'')+(d.c?'<p class="cap">'+d.c+'</p>':'')+(d.x||'')+(d.r?'<div class="roast">'+d.r+'</div>':'');
+ app.appendChild(s);S.push(s);var i=document.createElement('i');i.innerHTML='<b></b>';bars.appendChild(i)});
+var cols=document.getElementById('cols');
+MO.forEach(function(v,i){var d=document.createElement('div');d.style.setProperty('--h',Math.round(v/6049*100)+'%');d.style.setProperty('--i',i);if(i==9)d.className='pk';cols.appendChild(d)});
+var cur=-1,t;
+function count(el){var to=+el.dataset.n,s=null;function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function go(n){
+ if(n<0)n=0;if(n>=S.length)return;
+ clearTimeout(t);
+ S.forEach(function(s,i){s.classList.toggle('on',i===n);s.classList.toggle('out',i<n)});
+ [].forEach.call(bars.children,function(b,i){b.className=i<n?'done':i===n?'cur':'';void b.offsetWidth});
+ cur=n;
+ [].forEach.call(S[n].querySelectorAll('[data-n]'),count);
+ if(n<S.length-1)t=setTimeout(function(){go(cur+1)},window.__hold||7000);
+}
+app.addEventListener('click',function(e){if(e.target.id==='replay'){go(0);return}var r=app.getBoundingClientRect();(e.clientX-r.left<r.width*.3)?go(cur-1):go(cur+1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+var x0=null;app.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+app.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60){e.preventDefault();d<0?go(cur+1):go(cur-1)}});
+var EM=['✨','❤️','⏳','🎆','🦉','🎃','🔥','🌿','📱','👑','🦸','🈶','😭','👍','🔁','📢','📝','💬','🐛','😡','📖','🪞','🔖','🎧','📸','⚡','📣','🏆'];
+S.forEach(function(s,i){var e=document.createElement('div');e.className='em';e.textContent=EM[i]||'✨';s.insertBefore(e,s.firstChild)});
+var hud=document.createElement('div');hud.className='hud';
+hud.innerHTML='<span class=hh>ayabukwaaaa <b>wrapped 2026</b></span><span class=ctw><span id=ct></span><button class=mb id=mb aria-label="Save or record">⋯</button></span>';
+var menu=document.createElement('div');menu.className='menu';menu.hidden=true;
+menu.innerHTML='<button data-a=one>Save this slide (PNG)</button><button data-a=all>Save all slides (zip)</button><button data-a=rec>Record mode (10s slides)</button>';
+app.appendChild(hud);app.appendChild(menu);
+[hud,menu].forEach(function(n){n.addEventListener('click',function(e){e.stopPropagation()});n.addEventListener('touchend',function(e){e.stopPropagation()})});
+document.getElementById('mb').onclick=function(){menu.hidden=!menu.hidden;if(!menu.hidden)clearTimeout(t)};
+var og=go,ct=document.getElementById('ct');
+go=function(n){og(n);ct.textContent=String(cur+1).padStart(2,'0')+'/'+S.length;if(cur===S.length-1&&app.classList.contains('rec'))setTimeout(function(){app.classList.remove('rec');window.__hold=0},10000)};
+function msg(x){var m=app.querySelector('.toast');if(!m){m=document.createElement('div');m.className='toast';app.appendChild(m)}m.textContent=x;clearTimeout(m._t);m._t=setTimeout(function(){m.remove()},4000)}
+var dl=null;
+if(window.claude&&claude.use)claude.use('downloads').then(function(d){dl=d;if(!d)menu.querySelectorAll('[data-a=one],[data-a=all]').forEach(function(b){b.hidden=true})}).catch(function(){});
+function shot(i){return new Promise(function(res,rej){go(i);clearTimeout(t);setTimeout(function(){html2canvas(app,{scale:1080/app.offsetWidth,backgroundColor:'#0a0a0f',logging:false,onclone:function(d){d.documentElement.classList.add('exporting')}}).then(function(c){c.toBlob(res,'image/png')},rej)},2400)})}
+function pad(n){return String(n+1).padStart(2,'0')}
+function startRec(){app.classList.add('rec');window.__hold=10000;app.style.setProperty('--hold','10s');clearTimeout(t);var n=3,c=document.createElement('div');c.className='cd';c.innerHTML='<span>3</span><small>Start your screen recording now</small>';app.appendChild(c);var iv=setInterval(function(){n--;if(n<1){clearInterval(iv);c.remove();go(0)}else c.firstChild.textContent=n},1000)}
+menu.addEventListener('click',function(e){var a=e.target.dataset&&e.target.dataset.a;if(!a)return;menu.hidden=true;
+if(a==='rec'){startRec();return}
+if(!dl)return;var k=cur,fail=function(){msg('Could not save. A screenshot works too.')};
+if(a==='one'){msg('Rendering…');shot(k).then(function(b){return dl.save({filename:'wrapped-'+pad(k)+'.png',data:b})}).then(function(){msg('Saved')},fail).then(function(){go(k)})}
+if(a==='all'){var z=new JSZip(),p=Promise.resolve();S.forEach(function(s,i){p=p.then(function(){msg('Rendering '+(i+1)+' of '+S.length);return shot(i)}).then(function(b){z.file('wrapped-'+pad(i)+'.png',b)})});p.then(function(){return z.generateAsync({type:'blob'})}).then(function(b){return dl.save({filename:'ayabukwaaaa-wrapped-2026.zip',data:b})}).then(function(){msg('Saved')},fail).then(function(){go(k)})}
+});
+go(0);
+})();
+</script>
+</body>
+</html>
